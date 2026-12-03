@@ -1,0 +1,24 @@
+[project]
+name = "receval"
+version = "0.1.0"
+description = "Side-by-side human evaluation pipeline for recommendation models, with rater quality screening and an LLM-judge calibration step."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+judge = ["anthropic"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+receval = "receval.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["receval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
